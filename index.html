@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>telar · chaguar</title>
+<style>
+  :root { --tinta:#0B0A0C; --crudo:#F1F2EC; --arena:#B8B5A2; --resaltador:#F7E43A; --terracota:#A65952; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--tinta); color: var(--crudo); font: 14px/1.5 "IBM Plex Mono", Menlo, ui-monospace, monospace; padding: 20px 16px 40px; max-width: 720px; margin: 0 auto; }
+  .c { color: var(--arena); }
+  .k { color: var(--resaltador); }
+  pre { white-space: pre-wrap; word-break: break-all; margin-bottom: 16px; }
+  .telar { display: block; width: 100%; image-rendering: pixelated; border: 1px solid #25232A; background: #25232A; min-height: 200px; }
+  a.bajar { display: block; margin: 16px 0 28px; padding: 14px; text-align: center; background: var(--resaltador); color: var(--tinta); text-decoration: none; font-weight: 600; }
+  ul { list-style: none; padding: 0; }
+  li a { color: var(--crudo); }
+</style>
+</head>
+<body>
+<pre><span class="c">// programar es tejer · chaguar</span>
+<span class="k">telar</span> = <span id="nombre">cargando…</span>;
+<span class="c">// </span><span class="c" id="datos"></span></pre>
+<img class="telar" id="img" alt="telar tejido con los datos de la camara">
+<a class="bajar" id="bajar" download>descargar(telar.png)</a>
+<pre class="c">// cada fila = una lectura de la camara
+// movimiento corre el motivo · luz invierte los tonos · amarillo = glitch</pre>
+<pre class="c">// telares anteriores</pre>
+<ul id="historial"></ul>
+<script>
+fetch("telar.json?v=" + Date.now()).then(r => r.json()).then(d => {
+  const src = d.ultimo + "?v=" + encodeURIComponent(d.fecha);
+  document.getElementById("img").src = src;
+  document.getElementById("bajar").href = d.ultimo;
+  document.getElementById("nombre").textContent = '"' + d.ultimo.split("/").pop() + '"';
+  document.getElementById("datos").textContent = d.filas + " filas · " + d.fecha;
+  const ul = document.getElementById("historial");
+  (d.historial || []).slice(1, 13).forEach(h => {
+    const li = document.createElement("li");
+    li.innerHTML = '<a href="' + h + '" download>' + h.split("/").pop() + "</a>";
+    ul.appendChild(li);
+  });
+}).catch(() => { document.getElementById("nombre").textContent = "null; // todavia no hay telar"; });
+</script>
+</body>
+</html>
